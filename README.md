@@ -1,6 +1,6 @@
-# LePointDeVue - Backend
+# LeRegard - Backend
 
-API REST du journal en ligne **LePointDeVue**.
+API REST du journal en ligne **LeRegard**.
 
 ## Stack Technique
 - **Langage / Framework** : Python, Django REST Framework (DRF)
@@ -14,3 +14,4 @@ API REST du journal en ligne **LePointDeVue**.
 - `production` : Environnement de production
 - `develop` : Intégration et développement en cours
 - `feature` : Fonctionnalités
+
