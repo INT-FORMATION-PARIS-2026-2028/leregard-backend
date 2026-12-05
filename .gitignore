@@ -1,0 +1,19 @@
+# Secrets et configuration locale
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Django
+*.log
+db.sqlite3
+/staticfiles/
+/media/
+
+# Éditeurs et système
+.vscode/
+.idea/
+.DS_Store
