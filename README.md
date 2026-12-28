@@ -49,6 +49,42 @@ Les données sont conservées dans le volume Docker `postgres_data`.
 
 Se connecter à la base depuis un outil externe : hôte `localhost`, port `5432`, mêmes identifiants.
 
+## Organisation du code
+
+Une application Django par domaine. Chaque application contient déjà ses fichiers (`models.py`, `serializers.py`, `views.py`, `urls.py`, `tests.py`) et ses routes sont branchées dans `config/urls.py`.
+
+| Application | Contenu |
+|---|---|
+| `accounts` | Comptes, rôles, connexion JWT, gestion des utilisateurs (LER-19) |
+| `articles` | Articles, brouillons, rubriques, accueil, traductions (LER-22, LER-27, LER-41) |
+| `medias` | Images, vidéos et infographies (LER-24) |
+| `publicites` | Encarts publicitaires (LER-40) |
+| `recherche` | Recherche avancée (LER-32) |
+| `commentaires` | Commentaires et modération (LER-45) |
+| `newsletter` | Inscription et envoi de la newsletter (LER-50) |
+| `abonnements` | Quota gratuit, paywall et paiements (LER-36, LER-37) |
+| `statistiques` | Audience, articles et revenus (LER-51) |
+
+## Comptes et droits
+
+| Route | Rôle | Accès |
+|---|---|---|
+| `POST /api/auth/login/` | Se connecter (`email`, `password`) et recevoir les tokens | Public |
+| `POST /api/auth/refresh/` | Renouveler le token d'accès | Public |
+| `GET /api/auth/users/` | Lister les comptes (`?role=`, `?search=`, `?page=`) | Admin |
+| `GET` / `PATCH /api/auth/users/<id>/` | Voir un compte, changer `role` ou `is_active` | Admin |
+
+Toute nouvelle route demande un token par défaut. Pour changer l'accès, indiquer `permission_classes` dans la vue :
+
+| Permission | Qui passe |
+|---|---|
+| `AllowAny` (de DRF) | Tout le monde |
+| `IsJournaliste` | Journalistes, rédacteurs, admins |
+| `IsRedacteur` | Rédacteurs, admins |
+| `IsAdmin` | Admins |
+
+Les trois dernières se trouvent dans `accounts/permissions.py`.
+
 ## Commandes utiles
 
 | Commande | Rôle |
